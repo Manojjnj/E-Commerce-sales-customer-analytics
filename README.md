@@ -64,7 +64,7 @@ Order-level e-commerce sales data for an apparel business, covering the period s
 
 ## Screenshots
 
-![Fulfilment & Courier Overview](images/dashboard-page1.png)
+![Fulfilment & Courier Overview](shboard-page1.png)
 ![Revenue & Category Breakdown](images/dashboard-page2.png)
 ![Shipment Trends & Logistics](images/dashboard-page3.png)
 
