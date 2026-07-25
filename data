@@ -1,0 +1,25 @@
+# Data Dictionary
+
+Fields inferred from the dashboard visuals (order-level apparel e-commerce data). Update this with exact types/values once you export the source file into `data/`.
+
+| Column | Type | Description |
+|---|---|---|
+| index | Integer | Raw row identifier — **not a business metric**; exclude from any Sum/Count visuals |
+| Order ID | Text | Unique order identifier |
+| Date | Date | Order/shipment date |
+| Category | Text | Set, Kurta, Western Dress, Top, Ethnic Dress, Blouse, Bottom, Saree |
+| Size | Text | XS, S, M, L, XL, XXL, 3XL, 4XL, 5XL, 6XL, Free |
+| Amount | Decimal | Order revenue value — primary revenue measure |
+| currency | Text | Currency code for the Amount field |
+| ASIN | Text | Product identifier |
+| Courier Status | Text | Shipment/courier status (e.g. Shipped, Cancelled) |
+| Fulfilment | Text | Fulfilment channel (e.g. Amazon, Merchant) |
+| fulfilled-by | Text | Specific fulfilment partner (e.g. Easy Ship) |
+| B2B | Boolean | True if the order is a business-to-business sale |
+| ship-country | Text | Destination country |
+| ship-postal-code | Text | Destination postal code — **identifier, not summable**; use for grouping/counting only |
+
+## Notes
+
+- `index` and `ship-postal-code` should never be used with a Sum aggregation — they're identifiers, not measures. Use Count Distinct if you need order counts by postal code.
+- If you have a `Qty` or quantity field in your source file, add it here — it wasn't visible in the current visuals but is common in this type of dataset and useful for a "units sold" KPI.
