@@ -1,0 +1,54 @@
+# Build Guide: Business Sales Performance Dashboard (Power BI)
+
+This walks through turning `data/sales_data.csv` and `data/sales_targets.csv` into a polished, resume-ready dashboard in Power BI Desktop.
+
+## 1. Load the data
+
+1. Open Power BI Desktop → **Get Data → Text/CSV**.
+2. Load `sales_data.csv` and `sales_targets.csv`.
+3. In Power Query Editor, set correct data types: `OrderDate`/`Month` as Date, `Discount` as Decimal/Percentage, IDs as Text.
+4. Click **Close & Apply**.
+
+## 2. Build the data model
+
+1. Create a `DimDate` table (Modeling → New Table):
+   ```DAX
+   DimDate = CALENDAR(DATE(2023,1,1), DATE(2024,12,31))
+   ```
+   Add `Year`, `MonthName`, `MonthNum`, `Quarter` columns, then mark it as a Date Table.
+2. In the **Model** view, relate `DimDate[Date]` → `sales_data[OrderDate]` (1-to-many) and `DimDate[Date]` → `sales_targets[Month]` (1-to-many).
+3. Add all measures from `powerbi/DAX_measures.md`.
+
+## 3. Page 1 — Executive Overview
+
+- **KPI cards** across the top: Total Net Sales, Total Profit, Profit Margin %, Total Orders, YoY Growth %.
+- **Line chart**: Net Sales by Month, split by Region.
+- **Bar chart**: Net Sales by Category.
+- **Map or filled map**: Net Sales by Country.
+- **Target vs Actual gauge or bullet chart**: using Total Target and Total Net Sales.
+
+## 4. Page 2 — Regional & Product Deep Dive
+
+- **Matrix table**: Region × Category, values = Net Sales, Profit Margin %.
+- **Top N bar chart**: Top 10 Products by Net Sales (use "Top 5 Products Flag" or a Top N filter).
+- **Treemap**: Sales by Category → Product.
+- **Slicers**: Region, Category, Customer Segment, Date range.
+
+## 5. Page 3 — Sales Team Performance
+
+- **Ranked bar chart**: Net Sales by Sales Rep, sorted descending.
+- **Scatter plot**: Avg Order Value vs Total Orders per rep, sized by Profit.
+- **Table**: Rep, Total Sales, Target Achievement %, Profit Margin %.
+
+## 6. Polish for a portfolio piece
+
+- Apply a consistent theme (View → Themes) — pick one accent color and a neutral background.
+- Add a title/header with a subtitle describing the date range covered.
+- Add tooltips (custom tooltip pages) for the main charts.
+- Add bookmarks + a button to toggle between "Sales View" and "Profit View."
+- Export 2–3 screenshots of each page and save them into the `images/` folder — these go straight into your resume/portfolio and the GitHub README.
+
+## 7. Publish (optional)
+
+- If you have a Power BI account: **Home → Publish** to Power BI Service, then use **File → Embed report → SharePoint** or generate a public link (Publish to Web) if the data is not sensitive — this lets you link a *live* dashboard from your resume, not just a screenshot.
+- Save the final file as `SalesPerformanceDashboard.pbix` and add it to this repo (see main README for Git LFS note on file size).
